@@ -14,22 +14,12 @@ Uso:
 """
 
 import json
-
 import joblib
 import numpy as np
 import pandas as pd
 from scipy.stats import chi2_contingency
 from sklearn.inspection import permutation_importance
-from sklearn.metrics import (
-    accuracy_score,
-    classification_report,
-    confusion_matrix,
-    f1_score,
-    precision_score,
-    recall_score,
-    roc_auc_score,
-)
-
+from sklearn.metrics import (accuracy_score,classification_report,confusion_matrix,f1_score,precision_score,recall_score,roc_auc_score)
 from data_processing import DOCS_DIR, FEATURES, MODELS_DIR, TARGET, TEST_FILE
 
 RANDOM_STATE = 42

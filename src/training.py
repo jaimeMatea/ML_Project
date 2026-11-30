@@ -19,7 +19,6 @@ Uso:
 """
 
 import json
-
 import joblib
 import pandas as pd
 from sklearn.cluster import KMeans
@@ -33,7 +32,6 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.svm import SVC
 from sklearn.tree import DecisionTreeClassifier
-
 from data_processing import (FEATURES,GROUP_COL,MODELS_DIR,TARGET,TEST_FILE,TRAIN_FILE,load_processed_data,)
 
 RANDOM_STATE = 42
