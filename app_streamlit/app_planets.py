@@ -623,6 +623,71 @@ elif page.startswith("04"):
     st.caption("Un valor mayor indica que alterar esa variable perjudica más al Recall. "
                "Los valores negativos pueden aparecer por ruido o redundancia entre variables.")
 
+
+    # ----------- INTERPRETACIÓN DE K-MEANS -----------
+
+    st.markdown("---")
+    st.markdown("### ¿Qué patrones descubre K-Means?")
+    st.markdown(
+        "A diferencia de los modelos supervisados, K-Means no utiliza la variable "
+        "`short_orbit` para aprender. Agrupa los planetas según la similitud de sus "
+        "características físicas y estelares."
+    )
+
+    km_left, km_right = st.columns(2, gap="large")
+
+    with km_left:
+        panel(
+            "Cluster 0 · Planetas más compactos",
+            "Este grupo presenta, en términos generales, planetas de menor "
+            "<b>radio</b> y <b>masa</b>, junto con una <b>densidad mayor</b>."
+        )
+
+    with km_right:
+        panel(
+            "Cluster 1 · Planetas de mayor tamaño",
+            "Este grupo reúne planetas con un <b>radio</b> y una <b>masa mayores</b>, "
+            "una <b>densidad menor</b> y una <b>excentricidad orbital más elevada</b>."
+        )
+
+    st.markdown("#### Variables que ayudan a diferenciar los grupos")
+
+    km_features = pd.DataFrame({
+        "Variable": [
+            "pl_rade", "pl_bmasse", "pl_dens", "pl_orbeccen"
+        ],
+        "Nombre": [
+            "Radio del planeta",
+            "Masa del planeta",
+            "Densidad del planeta",
+            "Excentricidad orbital"
+        ],
+        "Patrón observado": [
+            "Mayor en el Cluster 1",
+            "Mayor en el Cluster 1",
+            "Mayor en el Cluster 0",
+            "Mayor en el Cluster 1"
+        ]
+    })
+
+    st.dataframe(km_features, use_container_width=True, hide_index=True)
+
+    st.markdown(
+        '<div class="callout"><b>Interpretación:</b> K-Means identifica dos perfiles '
+        'de planetas diferenciados principalmente por su tamaño, masa, densidad y '
+        'excentricidad. Estos grupos describen similitudes en las características '
+        'de los planetas, pero no representan directamente las categorías de órbita '
+        'corta y larga.</div>',
+        unsafe_allow_html=True
+    )
+
+    st.caption(
+        "Las diferencias descritas son tendencias generales observadas al analizar "
+        "los clusters, no reglas que se cumplan para todos los planetas."
+    )
+
+    # ----------- LECTURA EJECUTIVA -----------
+
     st.markdown("### Lectura ejecutiva")
     r1, r2 = st.columns(2)
     with r1:
@@ -635,9 +700,6 @@ elif page.startswith("04"):
               "<b>pl_rade</b> (radio planetario) aparece como la variable más influyente "
               "de forma consistente. Las importancias describen utilidad predictiva, "
               "no causalidad.")
-    st.markdown('<div class="callout">Los resultados son prometedores, pero deben interpretarse con cautela: '
-                'el conjunto de prueba se consultó durante la comparación de modelos y el análisis de variables.</div>',
-                unsafe_allow_html=True)
 
 # ---------------------- 05 DEMO INTERACTIVA -------------------
 
